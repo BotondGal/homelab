@@ -1,3 +1,6 @@
+# Last upgrade: 2026-12-05
+# helm upgrade --install -n embeddings text-embeddings infracloud-charts/text-embeddings-inference --version 0.3.1 --values namespaces/embeddings/values.yaml
+
 fullnameOverride: text-embeddings
 image:
   repository: ghcr.io/huggingface/text-embeddings-inference

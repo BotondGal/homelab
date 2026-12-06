@@ -1,1 +1,2 @@
-# helm upgrade --install tailscale-operator tailscale/tailscale-operator --version 1.102.3 -n gateway
+# Last upgrade: 2026-12-05
+# helm upgrade --install tailscale-operator tailscale/tailscale-operator -n gateway --version 1.106.4 --values infrastructure/gateway/values.yaml --set-string oauth.clientId=$TS_OAUTH_CLIENT_ID --set-string oauth.clientSecret=$TS_OAUTH_CLIENT_SECRET

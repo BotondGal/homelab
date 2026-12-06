@@ -1,5 +1,5 @@
-# Last upgrade: 
-# helm upgrade --install cilium -n kube-system cilium/cilium --version=1.20.1 --values infrastructure/cilium/cilium-values.yaml
+# Last upgrade: 2026-12-05
+# helm upgrade --install cilium -n kube-system cilium/cilium --version=1.20.5 --values infrastructure/cilium/cilium-values.yaml
 # kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.1/standard-install.yaml
 
 # === Cluster-Identifikation ===

@@ -1,3 +1,6 @@
+# Last upgrade: 2026-12-05
+# helm upgrade --install -n n8n n8n community-charts/n8n --version 1.24.44 --values namespaces/n8n/n8n.yaml
+
 db:
   type: postgresdb
 externalPostgresql:
@@ -8,10 +11,12 @@ externalPostgresql:
   username: n8n
 ingress:
   enabled: false
+log:
+  level: info
+  format: json
+  output:
+    - console
 main:
-  extraEnvVars:
-    N8N_LOG_OUTPUT: json
-    N8N_LOG_LEVEL: info
   persistence:
     enabled: true
     volumeName: "n8n-binary-data"

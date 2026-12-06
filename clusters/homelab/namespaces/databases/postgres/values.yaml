@@ -1,5 +1,7 @@
 ---
-# helm upgrade --install -n postgres postgres oci://registry-1.docker.io/cloudpirates/postgres --version 0.20.2 --values clusters/homelab/namespaces/databases/postgres/values.yaml
+# Last upgrade: 2026-12-05
+# helm upgrade --install -n postgres postgres oci://registry-1.docker.io/cloudpirates/postgres --version 0.23.0 --values namespaces/databases/postgres/values.yaml
+
 fullnameOverride: postgres
 image:
   repository: pgvector/pgvector
@@ -32,3 +34,14 @@ affinity:
           operator: In
           values:
           - local-ssd
+# Crash recovery can stall ~5 min (end-of-recovery checkpoint); the chart default
+# (30 failures x 10s) kills postgres just before it becomes ready -> restart loop.
+startupProbe:
+  failureThreshold: 90
+# Workaround: node AppArmor (cri-containerd.apparmor.d) denies signals between postgres
+# processes (peer label '//&unconfined'), breaking latch wakeups (SIGURG) -> hangs.
+# Remove once the host AppArmor/containerd issue is fixed.
+podSecurityContext:
+  fsGroup: 999
+  appArmorProfile:
+    type: Unconfined

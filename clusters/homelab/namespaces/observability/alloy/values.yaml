@@ -1,3 +1,6 @@
+# Last upgrade: 2026-12-05
+# helm upgrade --install -n observability alloy grafana/alloy --version 1.16.0 --values namespaces/observability/alloy/values.yaml
+
 alloy:
   configMap:
     create: false

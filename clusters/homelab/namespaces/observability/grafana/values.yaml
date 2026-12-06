@@ -1,4 +1,6 @@
-# helm upgrade -i -n observability grafana grafana-community/grafana --version 12.10.4 --values namespaces/observability/grafana/values.yaml
+# Last upgrade: 2026-12-05
+# helm upgrade -i -n observability grafana grafana-community/grafana --version 14.7.1 --values namespaces/observability/grafana/values.yaml
+
 resources:
   requests:
     cpu: 200m

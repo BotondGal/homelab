@@ -1,3 +1,5 @@
+# Last upgrade: 2026-12-05
+# helm upgrade --install -n observability loki grafana-community/loki --version 21.6.6 --values namespaces/observability/loki/values.yaml
 
 deploymentMode: SingleBinary
 singleBinary:
@@ -20,8 +22,13 @@ singleBinary:
             operator: In
             values:
             - local-ssd
+# memcached caches never started (chart requests 500m cpu > LimitRange default limit 250m);
+# disabled explicitly. To enable: set enabled: true plus resources with a cpu limit >= request.
 chunksCache:
+  enabled: false
   allocatedMemory: 2048 # MB
+resultsCache:
+  enabled: false
 loki:
   auth_enabled: false
   commonConfig:
@@ -57,6 +64,9 @@ loki:
         prefix: loki_index_
         period: 24h
 gateway:
+  # single node: chart default (required pod anti-affinity) blocks rolling updates
+  affinity:
+    podAntiAffinity: null
   resources:
     requests:
       cpu: 100m
@@ -68,8 +78,6 @@ monitoring:
     enabled: true
     labels:
       release: kube-prometheus
-minio:
-  enabled: false
 test:
   enabled: false
 lokiCanary:
@@ -91,8 +99,6 @@ ingester:
 write:
   replicas: 0
 backend:
-  replicas: 0
-bloomCompactor:
   replicas: 0
 bloomGateway:
   replicas: 0

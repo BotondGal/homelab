@@ -1,7 +1,6 @@
-
-
-# helm upgrade -i --namespace agentgateway-system --version --version v1.5.0 agentgateway-crds oci://cr.agentgateway.dev/charts/agentgateway-crds
-# helm upgrade -i -n agentgateway-system agentgateway oci://cr.agentgateway.dev/charts/agentgateway --version 1.5.0 --values 
+# Last upgrade: 2026-12-05
+# helm upgrade -i -n agentgateway-system agentgateway-crds oci://cr.agentgateway.dev/charts/agentgateway-crds --version 1.8.1
+# helm upgrade -i -n agentgateway-system agentgateway oci://cr.agentgateway.dev/charts/agentgateway --version 1.8.1 --values namespaces/agentgateway-system/values.yaml
 
 agentgatewayModels:
   enabled: true

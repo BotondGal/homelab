@@ -1,3 +1,8 @@
+# Last upgrade: 2026-12-05
+# CRDs are not upgraded by helm, apply them first (prometheus-operator v0.95.2):
+# for crd in alertmanagerconfigs alertmanagers podmonitors probes prometheusagents prometheuses prometheusrules scrapeconfigs servicemonitors thanosrulers; do kubectl apply --server-side --force-conflicts -f https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.95.2/example/prometheus-operator-crd/monitoring.coreos.com_$crd.yaml; done
+# helm upgrade --install -n observability kube-prometheus prometheus-community/kube-prometheus-stack --version 94.5.0 --values namespaces/observability/kube-prometheus/values.yaml
+
 nameOverride: prometheus
 fullnameOverride: prometheus
 crds:
@@ -72,6 +77,7 @@ nodeExporter:
     darwin:
       enabled: false
 prometheus-node-exporter:
-  extraArgs:
+  # replaces the chart's defaultArgs (since chart 94.x extraArgs are appended to them)
+  defaultArgs:
   - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
   - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$
